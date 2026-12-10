@@ -20,7 +20,7 @@ jobs:
 
       - name: Prepare release
         id: prepare
-        run: uv run --no-project scripts/release.py "$GITHUB_REF_NAME"
+        run: uv run --no-project scripts/prepare.py "$GITHUB_REF_NAME"
 
       - name: Build
         run: uv build --package "${{ steps.prepare.outputs.dist }}" --no-sources
@@ -69,7 +69,7 @@ jobs:
 
       - name: Bump version
         run: |
-          uv run --no-project scripts/release.py "$GITHUB_REF_NAME"
+          uv run --no-project scripts/prepare.py "$GITHUB_REF_NAME"
           if git diff --quiet; then
             echo "No version change to commit"
             exit 0
